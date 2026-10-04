@@ -1,6 +1,7 @@
 { ... }:
 
 {
+  boot.initrd.kernelModules = [ "i2c_i801" ];
   boot.kernelModules = [ "nct6775" ];
 
   programs.coolercontrol.enable = true;

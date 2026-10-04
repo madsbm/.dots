@@ -18,13 +18,17 @@ f226946857a3141b80fefa0bae8de91cdba1c6eedf91d96ea7bef76ce88b4e90 = "ASUS Aura LE
 f89da120cfa736189e8ae410b871668c59deae008dca9b054c23bc709b113cb1 = "spd5118"
 1bd7c5e89ad6ce27370ee1fb7d9583f7e37908c4a0303bb9969baf5707549c5a = "NZXT Kraken Z (Z53, Z63 or Z73)"
 c1fc21e673741e9c5d03fcbab5ec3fd157a4013c8c701c5cb0e96e9d7ba4c4b6 = "NVIDIA GeForce RTX 3070 Ti"
-9f205597d54a9d5d5b547f3bd86ad30fdcd623e00cf97af499fe27f513409d8f = "nvme1"
+9f205597d54a9d5d5b547f3bd86ad30fdcd623e00cf97af499fe27f513409d8f = "nvme0"
 00a4da18625f56275c89e2fcd25a83c08c5ad3326452fa7e252fcc8a89c92493 = "nct6798"
 19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee = "Custom Sensors"
-9781f1502fe818e01a93ddcf0ef2b153d84aab7269211c1c96b273fe15d49592 = "nvme0"
+9781f1502fe818e01a93ddcf0ef2b153d84aab7269211c1c96b273fe15d49592 = "nvme1"
 b951f59280bf8fb6f0d12652400e0517bddda9d4d01fffb0da88ddb3ba2ac3f7 = "12th Gen Intel(R) Core(TM) i7-12700K"
 9cd2af63507d6b48ae4fc3e17c45fe47c93ee8f0692fff2e22732ce47b30f0df = "spd5118"
 f42333b13a2853dfb8e516c576470622e74a4659bfffe7ca229f68733beae979 = "acpitz"
+f0424ea9d4d35e8f52778829fa59db5edbbe78b04c356b1b6343fa7f661588e6 = "spd5118"
+487225986084a53030ba676a82bb8eb016a0241f8f93b34bbafdecfdf52ad595 = "spd5118"
+8f451943c7ee3c33969160d6c55b51f0680572a4e4229781de9f6401fc050b07 = "spd5118"
+17296d8e60c8857d51527d2add998ce0b1a97513046d8d16637cfa58b9d2f63a = "spd5118"
 
 
 # Legacy690 Option for devices
@@ -124,7 +128,7 @@ uid = "eebfdc5b-2e58-4d33-85f2-ef47c5d7b7eb"
 name = "RAM Heat"
 p_type = "Graph"
 speed_profile = [[0.0, 0], [30.0, 0], [40.0, 50], [60.0, 70], [80.0, 100]]
-temp_source = { temp_name = "temp1", device_uid = "9cd2af63507d6b48ae4fc3e17c45fe47c93ee8f0692fff2e22732ce47b30f0df" }
+temp_source = { temp_name = "temp1", device_uid = "17296d8e60c8857d51527d2add998ce0b1a97513046d8d16637cfa58b9d2f63a" }
 temp_min = 0.0
 temp_max = 80.0
 function_uid = "0"
