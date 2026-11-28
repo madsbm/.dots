@@ -23,7 +23,7 @@ in
         allow_remote_control = "yes";
       };
 
-      extraConfig = "include themes/Matugen.conf";
+      extraConfig = "include themes/serpantinum.conf";
     };
   };
 }

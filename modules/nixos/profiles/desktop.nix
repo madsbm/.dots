@@ -20,6 +20,7 @@
     ../desktop/common.nix
     ../desktop/display-manager.nix
     ../desktop/gnome.nix
+    ../desktop/serpantinum.nix
     ../desktop/niri.nix
     ../desktop/hyprland.nix
 

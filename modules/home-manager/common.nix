@@ -1,26 +1,29 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
-    ./theming/default.nix
+    inputs.serpantinum.homeManagerModules.default
+    ./options.nix
+    ./keybinds.nix
+    ./desktop/gnome.nix
     ./programs/spicetify/mod.nix
     ./programs/kitty/mod.nix
     ./programs/zsh/mod.nix
   ];
 
   home.packages = with pkgs; [
-    brightnessctl
     fzf
+    protonmail-desktop
   ];
 
   # rustup installs its toolchain proxies (cargo, rustc, ...) here.
   home.sessionPath = [ "${config.home.homeDirectory}/.cargo/bin" ];
 
-  services.polkit-gnome.enable = true;
   services.mpris-proxy.enable = true;
 
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
   };
 
   programs.git = {
@@ -29,7 +32,7 @@
 
   programs.vscode = {
     enable = true;
-    userSettings = {
+    profiles.default.userSettings = {
       "rust-analyzer.server.path" = "${pkgs.rust-analyzer}/bin/rust-analyzer";
       "nix.enableLanguageServer" = true;
       "nix.serverPath" = "${pkgs.nixd}/bin/nixd";
@@ -257,7 +260,7 @@
       "claudeCode.hideOnboarding" = true;
       "js/ts.experimental.useTsgo" = true;
     };
-    extensions = with pkgs.vscode-extensions; [
+    profiles.default.extensions = with pkgs.vscode-extensions; [
       github.github-vscode-theme
       vscode-icons-team.vscode-icons
 

@@ -17,7 +17,7 @@ in
   # Mutter's system-wide store, used when there's no per-user override (i.e. the pre-login greeter).
   environment.etc."xdg/monitors.xml".source = monitorsXml;
 
-  environment.sessionVariables = lib.mkIf config.home-manager.users."${username}".my.wms.hyprland.noHardwareCursors {
+  environment.sessionVariables = lib.mkIf config.my.noHardwareCursors {
     MUTTER_DEBUG_DISABLE_HW_CURSORS = "1";
   };
 }

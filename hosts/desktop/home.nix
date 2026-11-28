@@ -1,4 +1,4 @@
-{ config, pkgs, stateVersion, ... }:
+{ pkgs, stateVersion, ... }:
 
 let
   portraitHeight = 2048;
@@ -7,7 +7,6 @@ in
 {
   imports = [
     ../../modules/home-manager/common.nix
-    ../../modules/home-manager/options.nix
   ];
 
   my.monitors = [
@@ -16,21 +15,15 @@ in
     { name = "DP-1"; width = 1920; height = 1080; refresh = 60.0; x = 3200; y = centerY 1080; scale = 1.0; vendor = "MSI"; product = "MSI MAG241C"; serial = "0x000001e0"; }
   ];
 
-  my.wms.hyprland.flavor = "serpantinum";
-  my.wms.hyprland.keyboard = { layout = "dk"; variant = "nodeadkeys"; };
-  my.wms.hyprland.noHardwareCursors = true;
-  my.wms.hyprland.transparentApps = {
-    spotify = "0.80 0.65 1.0";
-    code = "0.92 0.85 1.0";
-    kitty = "0.80 0.65 1.0";
-    firefox = "1.0 0.80 1.0";
+  my.transparentApps = {
+    spotify = { active = 0.80; inactive = 0.65; };
+    code = { active = 0.92; inactive = 0.85; };
+    kitty = { active = 0.80; inactive = 0.65; };
+    firefox = { active = 1.0; inactive = 0.80; };
   };
 
-  my.wms.hyprland.vars = {
-    cursorTheme = "DMZ-White";
-    cursorSize = 24;
-    kbLauncher = "SUPER + R";
-  };
+  my.keybinds.launcher.key = "Mod+R";
+  my.keybinds.reload.key = "Mod+Shift+R";
 
   programs.serpantinum.settings.wallpaperDir = "~/Pictures/wallpapers/images";
 

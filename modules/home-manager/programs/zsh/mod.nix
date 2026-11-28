@@ -57,6 +57,7 @@ in
         # After the theme itself loads (plugins are sourced at order 900).
         (lib.mkOrder 1300 ''
           [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+          [[ ! -f ~/.config/fzf/serpantinum.sh ]] || source ~/.config/fzf/serpantinum.sh
         '')
       ];
     };

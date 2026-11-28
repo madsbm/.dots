@@ -2,7 +2,7 @@
 
 let
   cfg = config.my.programs.spicetify;
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   theme = import (./. + "/${cfg.theme}") { inherit pkgs spicePkgs; };
 in
 {
