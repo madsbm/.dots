@@ -46,7 +46,6 @@
       "security.workspace.trust.startupPrompt" = "never";
       "security.workspace.trust.enabled" = false;
       "redhat.telemetry.enabled" = true;
-      "terminal.integrated.defaultProfile.windows" = "Git Bash";
       "terminal.external.linuxExec" = "kitty";
       "tailwindCSS.emmetCompletions" = true;
       "tailwindCSS.inspectPort" = 3000;
@@ -145,30 +144,6 @@
         "pwsh" = {
           "path" = "pwsh";
           "icon" = "terminal-powershell";
-        };
-      };
-      "terminal.integrated.profiles.windows" = {
-        "PowerShell" = {
-          "source" = "PowerShell";
-          "icon" = "terminal-powershell";
-        };
-        "Command Prompt" = {
-          "path" = [
-            "\${env:windir}\\Sysnative\\cmd.exe"
-            "\${env:windir}\\System32\\cmd.exe"
-          ];
-          "args" = [ ];
-          "icon" = "terminal-cmd";
-        };
-        "Git Bash" = {
-          "source" = "Git Bash";
-        };
-        "MSYS2" = {
-          "path" = "C:\\msys64\\usr\\bin\\bash.exe";
-          "args" = [ "--login" "-i" ];
-          "env" = {
-            "CHERE_INVOKING" = "1";
-          };
         };
       };
       "vscord.status.idle.timeout" = 300000;
@@ -298,7 +273,6 @@
       docker.docker
       ms-azuretools.vscode-docker
       ms-azuretools.vscode-containers
-      ms-vscode-remote.remote-wsl
 
       graphql.vscode-graphql
       graphql.vscode-graphql-syntax

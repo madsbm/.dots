@@ -1,3 +1,0 @@
-{ spicePkgs, ... }:
-
-spicePkgs.themes.dribbblish

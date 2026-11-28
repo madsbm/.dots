@@ -1,18 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.programs.zsh;
 in
 {
-  imports = [ inputs.areofyl-fetch.homeManagerModules.default ];
-
   config = lib.mkIf cfg.enable {
-    programs.fetch = {
-      enable = true;
-      spin = "xy";
-    };
-
-    # fastfetch's own config is managed by serpantinum's matugen pipeline, not here.
     home.packages = [ pkgs.fastfetch ];
 
     programs.zsh = {
@@ -28,40 +20,113 @@ in
         share = true;
       };
 
-      # Not a bundled oh-my-zsh theme, so sourced as a plugin instead of via theme=.
-      plugins = [
-        {
-          name = "powerlevel10k";
-          src = pkgs.zsh-powerlevel10k;
-          file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-        }
-      ];
-
       oh-my-zsh = {
         enable = true;
         theme = "";
         plugins = cfg.plugins;
       };
 
-      initContent = lib.mkMerge [
-        # Must run before instant prompt to reach the real tty.
-        (lib.mkOrder 100 ''
-          (( COLUMNS >= 80 && LINES >= 20 )) && fastfetch
-        '')
-        # Instant prompt must run before anything else that might print.
-        (lib.mkOrder 200 ''
-          if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-            source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-          fi
-        '')
-        # After the theme itself loads (plugins are sourced at order 900).
-        (lib.mkOrder 1300 ''
-          [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-          [[ ! -f ~/.config/fzf/serpantinum.sh ]] || source ~/.config/fzf/serpantinum.sh
-        '')
-      ];
+      initContent = ''
+        (( COLUMNS >= 80 && LINES >= 20 )) && fastfetch
+        [[ ! -f ~/.config/fzf/serpantinum.sh ]] || source ~/.config/fzf/serpantinum.sh
+      '';
     };
 
-    home.file.".p10k.zsh".source = ./p10k.zsh;
+    programs.starship = {
+      enable = true;
+      settings = {
+        add_newline = true;
+        format = "$directory$git_branch$git_commit$git_state$git_status$character";
+        right_format = "$cmd_duration$jobs$python$nix_shell$username$hostname$time";
+
+        directory = {
+          format = "[$path]($style)[$read_only]($read_only_style) ";
+          style = "31";
+          before_repo_root_style = "103";
+          repo_root_style = "bold 39";
+          truncation_length = 100;
+          truncate_to_repo = false;
+          truncation_symbol = "";
+          fish_style_pwd_dir_length = 1;
+          read_only = " ";
+        };
+
+        git_branch = {
+          format = "on [$branch]($style)";
+          style = "76";
+          truncation_length = 32;
+          truncation_symbol = "…";
+        };
+        git_commit = {
+          format = "[@$hash$tag]($style)";
+          style = "76";
+          tag_disabled = false;
+          tag_symbol = " #";
+        };
+        git_state = {
+          format = " [$state( $progress_current/$progress_total)]($style)";
+          style = "196";
+        };
+        git_status = {
+          format = "$ahead_behind$stashed$conflicted$staged$modified$untracked ";
+          ahead = "[ ⇡$count](76)";
+          behind = "[ ⇣$count](76)";
+          diverged = "[ ⇣$behind_count⇡$ahead_count](76)";
+          stashed = "[ *$count](76)";
+          conflicted = "[ ~$count](196)";
+          staged = "[ +$count](178)";
+          modified = "[ !$count](178)";
+          untracked = "[ ?$count](39)";
+          deleted = "";
+          renamed = "";
+          typechanged = "";
+        };
+
+        character = {
+          success_symbol = "[❯](76)";
+          error_symbol = "[❯](196)";
+          vimcmd_symbol = "[❮](76)";
+        };
+
+        cmd_duration = {
+          format = " took [$duration]($style)";
+          style = "101";
+          min_time = 3000;
+        };
+        jobs = {
+          format = " [$symbol]($style)";
+          style = "70";
+          symbol = "";
+          number_threshold = 1000;
+        };
+        python = {
+          format = " [$virtualenv]($style)";
+          style = "37";
+          detect_extensions = [ ];
+          detect_files = [ ];
+          detect_folders = [ ];
+        };
+        nix_shell = {
+          format = " [$symbol$state]($style)";
+          style = "74";
+          symbol = " ";
+        };
+        username = {
+          format = " with [$user]($style)";
+          style_user = "180";
+          style_root = "bold 178";
+        };
+        hostname = {
+          format = "[@$hostname]($style)";
+          style = "180";
+        };
+        time = {
+          disabled = false;
+          format = " at [$time]($style)";
+          style = "66";
+          time_format = "%H:%M:%S";
+        };
+      };
+    };
   };
 }
