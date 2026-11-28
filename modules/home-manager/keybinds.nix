@@ -71,14 +71,18 @@ let
         key = toString (lib.mod i 10);
       in
       [
-        (lib.nameValuePair "workspace-${n}" (shell "msg workspace ${n}" // {
+        (lib.nameValuePair "workspace-${n}" {
           key = "Mod+${key}";
+          hyprland = "hl.dsp.focus({ workspace = ${n} })";
+          niri = "focus-workspace ${n}";
           gnome = "${wm}/switch-to-workspace-${n}";
-        }))
-        (lib.nameValuePair "move-to-workspace-${n}" (shell "msg workspace ${n} move" // {
+        })
+        (lib.nameValuePair "move-to-workspace-${n}" {
           key = "Mod+Shift+${key}";
+          hyprland = "hl.dsp.window.move({ workspace = ${n} })";
+          niri = "move-window-to-workspace ${n}";
           gnome = "${wm}/move-to-workspace-${n}";
-        }))
+        })
       ]
     ) (lib.range 1 10)
   );

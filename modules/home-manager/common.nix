@@ -13,7 +13,7 @@
 
   home.packages = with pkgs; [
     fzf
-    protonmail-desktop
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.protonmail-desktop
   ];
 
   # rustup installs its toolchain proxies (cargo, rustc, ...) here.
@@ -32,7 +32,10 @@
 
   programs.vscode = {
     enable = true;
+    mutableExtensionsDir = false;
     profiles.default.userSettings = {
+      "extensions.autoUpdate" = false;
+      "extensions.autoCheckUpdates" = false;
       "rust-analyzer.server.path" = "${pkgs.rust-analyzer}/bin/rust-analyzer";
       "nix.enableLanguageServer" = true;
       "nix.serverPath" = "${pkgs.nixd}/bin/nixd";
@@ -235,55 +238,14 @@
       "claudeCode.hideOnboarding" = true;
       "js/ts.experimental.useTsgo" = true;
     };
-    profiles.default.extensions = with pkgs.vscode-extensions; [
+    profiles.default.extensions = import ./vscode-marketplace.nix { inherit pkgs; } ++ (with pkgs.vscode-extensions; [
       github.github-vscode-theme
-      vscode-icons-team.vscode-icons
-
-      jnoortheen.nix-ide
-
-      redhat.vscode-yaml
-      redhat.vscode-xml
-
-      redhat.java
-      vscjava.vscode-java-debug
-      vscjava.vscode-java-dependency
-      vscjava.vscode-java-pack
-      vscjava.vscode-gradle
-      vscjava.vscode-maven
-
-      vue.volar
-      rust-lang.rust-analyzer
-      ms-python.python
-      ms-python.debugpy
-      ms-python.vscode-pylance
-      ms-python.vscode-python-envs
-      dart-code.flutter
-      dart-code.dart-code
-      prisma.prisma
       tamasfe.even-better-toml
-      bmewburn.vscode-intelephense-client
-
-      ms-vscode.cpptools
       ms-vscode.cpptools-extension-pack
-      ms-dotnettools.csharp
-      ms-dotnettools.csdevkit
-      ms-dotnettools.vscode-dotnet-runtime
-      visualstudiotoolsforunity.vstuc
-
-      docker.docker
       ms-azuretools.vscode-docker
-      ms-azuretools.vscode-containers
-
-      graphql.vscode-graphql
-      graphql.vscode-graphql-syntax
-      dbaeumer.vscode-eslint
-      ecmel.vscode-html-css
       editorconfig.editorconfig
       bierner.github-markdown-preview
-
       esbenp.prettier-vscode
-
-      anthropic.claude-code
-    ];
+    ]);
   };
 }

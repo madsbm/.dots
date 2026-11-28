@@ -28,7 +28,9 @@ let
 
   binds = lib.filter (b: b.enable && (b.hyprland != null || b.command != null)) (lib.attrValues config.my.keybinds);
 
-  startup = [ "serpantinumd start" ] ++ lib.optional (primary != null) "hyprctl dispatch focusmonitor ${primary.name}";
+  startup =
+    [ "hl.exec_cmd(${toLua { } "serpantinumd start"})" ]
+    ++ lib.optional (primary != null) "hl.dispatch(hl.dsp.focus({ monitor = ${toLua { } primary.name} }))";
 in
 {
   imports = [ ./serpantinum.nix ];
@@ -64,7 +66,13 @@ in
         inherit (m) scale;
       } // lib.optionalAttrs (m.transform != null) { inherit (m) transform; }) config.my.monitors;
 
-      window_rule = lib.mapAttrsToList (class: o: {
+      window_rule = [
+        {
+          name = "no-app-maximize";
+          match.class = ".*";
+          suppress_event = "maximize";
+        }
+      ] ++ lib.mapAttrsToList (class: o: {
         name = "transparent-${class}";
         match.class = "^${class}$";
         opacity = lib.concatMapStringsSep " " builtins.toJSON [ o.active o.inactive o.fullscreen ];
@@ -76,7 +84,7 @@ in
 
       on._args = [
         "hyprland.start"
-        (mkLuaInline "function()\n${lib.concatMapStrings (c: "  hl.exec_cmd(${toLua { } c})\n") startup}end")
+        (mkLuaInline "function()\n${lib.concatMapStrings (c: "  ${c}\n") startup}end")
       ];
     };
   };
