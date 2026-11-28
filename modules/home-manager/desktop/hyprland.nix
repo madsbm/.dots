@@ -1,8 +1,9 @@
-{ lib, config, osConfig, inputs, ... }:
+{ lib, config, osConfig, pkgs, inputs, ... }:
 
 let
   inherit (lib.generators) mkLuaInline toLua;
 
+  hyprctl = "${osConfig.programs.hyprland.package}/bin/hyprctl";
   primary = lib.findFirst (m: m.primary) null config.my.monitors;
 
   modifiers = { Mod = "SUPER"; Super = "SUPER"; Ctrl = "CTRL"; Shift = "SHIFT"; Alt = "ALT"; };
@@ -38,6 +39,13 @@ in
   wayland.systemd.target = "hyprland-session.target";
 
   xdg.configFile."hypr/serpantinum".source = "${inputs.serpantinum}/compositors/hyprland/config";
+
+  xdg.configFile."hypr/hyprland.lua".onChange = ''
+    export XDG_RUNTIME_DIR=''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+    for i in $(${hyprctl} instances -j | ${lib.getExe pkgs.jq} -r '.[].instance'); do
+      ${hyprctl} -i "$i" reload || true
+    done
+  '';
 
   wayland.windowManager.hyprland = {
     enable = true;

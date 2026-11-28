@@ -16,7 +16,7 @@ in
   ];
 
   my.transparentApps = {
-    spotify = { active = 0.80; inactive = 0.65; };
+    spotify = { active = 0.80; inactive = 0.78; };
     code = { active = 0.92; inactive = 0.88; };
     kitty = { active = 0.85; inactive = 0.72; };
     firefox = { active = 1.0; inactive = 0.90; };
