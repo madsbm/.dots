@@ -11,6 +11,7 @@
 
     ../../modules/nixos/hardware/nvidia.nix
     ../../modules/nixos/hardware/fans.nix
+    ../../modules/nixos/hardware/rgb.nix
   ];
 
   # my.wm = "niri";
