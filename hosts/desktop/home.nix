@@ -17,9 +17,9 @@ in
 
   my.transparentApps = {
     spotify = { active = 0.80; inactive = 0.65; };
-    code = { active = 0.92; inactive = 0.85; };
-    kitty = { active = 0.80; inactive = 0.65; };
-    firefox = { active = 1.0; inactive = 0.80; };
+    code = { active = 0.92; inactive = 0.88; };
+    kitty = { active = 0.85; inactive = 0.72; };
+    firefox = { active = 1.0; inactive = 0.90; };
   };
 
   my.keybinds.launcher.key = "Mod+R";

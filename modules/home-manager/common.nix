@@ -21,6 +21,8 @@
 
   services.mpris-proxy.enable = true;
 
+  programs.discord.enable = true;
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
